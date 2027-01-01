@@ -82,15 +82,6 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 #title-contact a {
   pointer-events:all;
 }
-/* Portfolio 2027 tag */
-#title-block .t-sub {
-  font-size:9px; letter-spacing:.26em; text-transform:uppercase;
-  color:#fff; margin-top:18px; margin-bottom:0; display:inline-flex; align-items:center;
-  font-weight:600; background:var(--red);
-  padding:6px 13px 5px; border-radius:2px;
-  opacity:0;
-  transition: opacity .5s ease;
-}
 #title-contact {
   opacity:1;
   transition: opacity .5s ease .15s;
@@ -151,7 +142,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 }
 .bt-line.accent { color:var(--red); }
 .title-info {
-  margin-top:16px; display:flex; flex-direction:column; gap:2px;
+  margin-top:6px; display:flex; flex-direction:column; gap:2px;
 }
 .title-info span {
   font-size:13px; letter-spacing:.14em; text-transform:uppercase;
@@ -276,15 +267,6 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 }
 .rh-label { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#ffffff; }
 .rh-count  { font-size:11px; letter-spacing:.06em; color:#ffffff; }
-.rf-line { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#ffffff; line-height:2.3; }
-.rf-avail {
-  display:flex; align-items:center; gap:7px;
-  font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#ffffff; line-height:2.3;
-}
-.rf-avail-dot {
-  width:7px; height:7px; border-radius:50%; background:#22c55e; flex-shrink:0;
-  animation:dotBlink 1.6s ease-in-out infinite;
-}
 #list-wrap { flex:1; overflow:hidden; position:relative; opacity:0; }
 #list { will-change:transform; padding:20px 12px 20px; }
 
@@ -331,10 +313,6 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 .fc-3 .folder-tab, .fc-3 .folder-body { background:#c8291f; color:#fde8e6; }
 .fc-4 .folder-tab, .fc-4 .folder-body { background:#6b6560; color:#ede8e2; }
 
-#right-footer {
-  padding:20px 36px; border-top:1px solid rgba(255,255,255,.08); flex-shrink:0;
-  opacity:0;
-}
 
 /* ── SUBPAGE OVERLAY ── */
 #subpage {
@@ -431,7 +409,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
   to   { transform:translateY(0);    opacity:1; }
 }
 /* first info line gets full color as accent */
-.info-line-wrap:first-child .info-line-inner { color:var(--fg); font-weight:600; }
+.info-line-wrap:first-child .info-line-inner { color:var(--fg); font-size:15px; font-weight:400; letter-spacing:0; line-height:1.4; text-transform:none; }
 
 /* ── MOBILE (portrait only) ── */
 @media screen and (max-width: 768px) and (orientation: portrait) {
@@ -469,10 +447,6 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
   }
   .title-info span {
     font-size: 10px;
-  }
-  #title-block .t-sub {
-    font-size: 7px;
-    padding: 4px 10px 3px;
   }
 
   /* title-contact visible on mobile */
@@ -587,18 +561,19 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 /* ── EXPERIENCE AND EDUCATION STRIP ── */
 #lcol { flex:1; min-width:0; display:flex; flex-direction:column; border-right:1px solid rgba(14,14,14,.12); }
 #lcol #left { min-height:0; border-right:0; }
-#path { flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr); gap:14px 24px; padding:18px 36px 20px; border-top:1px solid var(--fg); color:var(--fg); text-decoration:none; opacity:0; animation:pathIn .6s 2.2s forwards; }
+#path { flex:0 0 auto; display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:28px 56px; padding:20px 36px 24px; border-top:1px solid var(--fg); color:var(--fg); text-decoration:none; opacity:0; animation:pathIn .6s 2.2s forwards; }
+#path section { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 24px; align-content:start; }
+#path h2 { grid-column:1/-1; font-size:16px; font-weight:600; letter-spacing:-.02em; }
 @keyframes pathIn { to { opacity:1; } }
 #path b, #path span { display:block; }
-#path b { font-size:14px; line-height:1.2; letter-spacing:-.01em; margin:3px 0; }
-#path span { font-size:12px; line-height:1.4; color:rgba(14,14,14,.68); }
+#path b { font-size:14px; line-height:1.2; letter-spacing:-.01em; margin-bottom:5px; }
+#path span { text-wrap:balance; font-size:12px; line-height:1.4; color:rgba(14,14,14,.68); }
 #path i { display:flex; align-items:center; height:36px; }
 #path img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; }
-#path .uva { grid-column:1/3; }
-#path .th { margin-top:4px; }
+#path .uva { grid-column:1/-1; }
 #path .hit img { height:42px; max-height:none; }
 #path:hover b, #path:focus-visible b { color:var(--red); }
-@media (min-width:901px) and (max-height:620px) { #path span { display:none; } }
+@media (min-width:901px) and (max-height:620px) { #path { padding:14px 36px 16px; } #path h2 { display:none; } #path section { row-gap:8px; } }
 
 /* ── NARROW WINDOWS: stack the panels and let the page scroll ── */
 #face-info span { white-space:nowrap; }
@@ -618,7 +593,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
   .title-info span, .info-line-inner { letter-spacing:.04em; }
   #face-info, #left-line-t { display:none; }
 }
-@media screen and (max-width:600px) { #path { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; } #path .uva { order:0; } #path div:nth-of-type(2) { grid-column:1/-1; } #path div:nth-of-type(1) { grid-column:1/-1; } #path div:nth-of-type(n+3), #path .sig, #path .hit { order:1; } }
+@media screen and (max-width:600px) { #path { grid-template-columns:minmax(0,1fr); } }
 @media screen and (max-width:400px) { #nav .nav-links { gap:6px 10px; } #nav .nav-links a { font-size:11px; } }
 
 /* ── CASE STUDY PAGES: the project's own slides and charts ── */
@@ -702,10 +677,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
       <h1 id="full-name">Keting (Meredith) Chen</h1>
       <div class="title-info" id="title-info">
         <div class="info-line-wrap"><span class="info-line-inner">Putting AI to work in business and marketing</span></div>
-        <div class="info-line-wrap"><span class="info-line-inner">MSc Business Information Technology Management</span></div>
-        <div class="info-line-wrap"><span class="info-line-inner">University of Amsterdam</span></div>
       </div>
-      <span class="t-sub">Portfolio 2027</span>
       <div id="title-contact" style="display:flex;gap:10px;align-items:center;margin-top:12px;pointer-events:all;">
         <a href="mailto:ktchan531@gmail.com" title="ktchan531@gmail.com" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid rgba(14,14,14,.2);border-radius:2px;color:rgba(14,14,14,.5);text-decoration:none;transition:all .15s;" onmouseover="this.style.borderColor='rgba(14,14,14,.8)';this.style.color='rgba(14,14,14,.9)'" onmouseout="this.style.borderColor='rgba(14,14,14,.2)';this.style.color='rgba(14,14,14,.5)'"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
         <a href="https://www.linkedin.com/in/meredith-chen-a06341328" target="_blank" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:1px solid rgba(14,14,14,.2);border-radius:2px;color:rgba(14,14,14,.5);text-decoration:none;transition:all .15s;" onmouseover="this.style.borderColor='rgba(14,14,14,.8)';this.style.color='rgba(14,14,14,.9)'" onmouseout="this.style.borderColor='rgba(14,14,14,.2)';this.style.color='rgba(14,14,14,.5)'"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
@@ -734,13 +706,19 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
   </div>
 
   <a id="path" href="#about">
-    <div><span>Enrolled in</span><b>MSc Business Information Technology Management</b><span>2026–present</span></div>
-    <div><span>Graduated in</span><b>BA Media and Information</b><span>2023–2026, GPA 7.9/10</span><span class="th">Thesis (8.5/10): <em>Tactics Against the Mirror: How Reddit Users Resist “Banal Deception” in LLMs</em>. Accepted and presented at EMERGE 2026, Belgrade.</span></div>
-    <div><span>Worked as</span><b>Employer Branding Intern</b><span>2026–2027</span></div>
-    <div><span>Worked as</span><b>PR and Communication Intern</b><span>2025–2026</span></div>
-    <i class="uva"><img src="img/logo-uva.svg" alt="University of Amsterdam"></i>
-    <i class="sig"><img src="img/logo-signify.svg" alt="Signify"></i>
-    <i class="hit"><img src="img/logo-hitachi-home.jpg" alt="Hitachi Construction Machinery"></i>
+    <section>
+      <h2>Education</h2>
+      <i class="uva"><img src="img/logo-uva.svg" alt="University of Amsterdam"></i>
+      <div><b>MSc Business Information Technology Management</b><span>2026–present</span></div>
+      <div><b>BA Media and Information</b><span>2023–2026, GPA 7.9/10</span><span>Thesis 8.5/10, presented at EMERGE 2026</span></div>
+    </section>
+    <section>
+      <h2>Experience</h2>
+      <i><img src="img/logo-signify.svg" alt="Signify"></i>
+      <i class="hit"><img src="img/logo-hitachi-home.jpg" alt="Hitachi Construction Machinery"></i>
+      <div><b>Employer Branding Intern</b><span>2026–2027</span></div>
+      <div><b>PR and Communication Intern</b><span>2025–2026</span></div>
+    </section>
   </a>
   </div>
 
@@ -757,10 +735,6 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
     </div>
     <div id="list-wrap">
       <div id="list"></div>
-    </div>
-    <div id="right-footer">
-      <div class="rf-line">Putting AI to work in business and marketing</div>
-      <div class="rf-avail"><span class="rf-avail-dot"></span>Available to work</div>
     </div>
   </div>
 
@@ -923,8 +897,6 @@ window.addEventListener('resize', () => {
   const faceInfo   = document.getElementById('face-info');
   const rightH     = document.getElementById('right-header');
   const listWrap   = document.getElementById('list-wrap');
-  const rightF     = document.getElementById('right-footer');
-  const tSub       = document.querySelector('#title-block .t-sub');
 
   const mChars = buildChars(btMeredith, "Meredith's");
   const cChars = buildChars(btCube, "Cube");
@@ -948,11 +920,10 @@ window.addEventListener('resize', () => {
     infoLines.forEach((line, i) => {
       setTimeout(() => line.classList.add('revealed'), i * 160);
     });
-    setTimeout(() => { tSub.style.opacity = '1'; }, 600);
   }, 1400);
 
   setTimeout(() => {
-    [nav, faceInfo, rightH, listWrap, rightF].forEach((el, i) => {
+    [nav, faceInfo, rightH, listWrap].forEach((el, i) => {
       setTimeout(() => fadeIn(el, 500), i * 80);
     });
   }, 1650);

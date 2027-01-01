@@ -74,7 +74,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 
 /* ── TITLE — top left, under nav ── */
 #title-block {
-  position:absolute; top:72px; left:32px; z-index:2;
+  position:absolute; top:72px; left:36px; z-index:2;
   pointer-events:none; user-select:none;
   opacity:0;
   max-width: 55vw;
@@ -391,6 +391,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 }
 
 /* full name under the big title */
+.bt-line { margin-left:-4px; }
 #full-name { margin:14px 0 0; font-size:20px; font-weight:600; line-height:1.2; letter-spacing:-.02em; color:var(--fg); white-space:nowrap; opacity:0; animation:pathIn .6s 1.3s forwards; }
 /* title-info line reveal */
 .info-line-wrap { overflow:hidden; display:block; }
@@ -593,7 +594,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
   .title-info span, .info-line-inner { letter-spacing:.04em; }
   #face-info, #left-line-t { display:none; }
 }
-@media screen and (max-width:600px) { #path { grid-template-columns:minmax(0,1fr); } }
+@media screen and (max-width:600px) { #cube-wrap { top:70%; } #path { grid-template-columns:minmax(0,1fr); } }
 @media screen and (max-width:400px) { #nav .nav-links { gap:6px 10px; } #nav .nav-links a { font-size:11px; } }
 
 /* ── CASE STUDY PAGES: the project's own slides and charts ── */

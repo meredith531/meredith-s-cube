@@ -559,7 +559,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 #path i { display:flex; align-items:center; height:36px; }
 #path img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; }
 #path .uva { grid-column:1/-1; }
-#path .hit img { height:42px; max-height:none; }
+#path .hit { height:42px; margin-top:3px; } #path .hit img { height:42px; max-height:none; }
 #path:has(.all:hover) b, #path:has(.all:focus-visible) b { color:var(--red); }
 @media (max-height:780px) { #face-info { display:none; } }
 @media (min-width:901px) and (max-height:620px) { #path { padding:14px 36px 16px; } #path h2 { display:none; } #path section { row-gap:8px; } }
@@ -597,6 +597,11 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 .study figure.narrow { max-width:820px; margin-left:auto; margin-right:auto; }
 .study figcaption { font-size:14px; line-height:1.5; color:rgba(14,14,14,.7); max-width:52em; grid-column:1/-1; }
 .study .film { background:#0e0e0e; }
+/* ── PROJECT TYPE BEFORE THE TITLE ── */
+.kind { display:block; font-size:max(16px,.5em); line-height:1.2; letter-spacing:-.02em; font-weight:600; color:var(--red); margin-bottom:.45em; }
+.study > h2 { font-size:clamp(28px,3.9vw,50px); line-height:1.04; max-width:22em; }
+.study > h2 .kind { font-size:clamp(17px,1.7vw,22px); }
+
 /* ── EMERGE LABEL ── */
 .won { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-size:14px; font-weight:600; line-height:1.3; letter-spacing:-.01em; padding:5px 9px 6px; }
 .won:hover, .won:focus-visible { background:var(--fg); color:#fff; }
@@ -752,16 +757,16 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
   <div id="path"><a class="all" href="#about" aria-label="About me: education and experience"></a>
     <section>
       <h2>Education</h2>
-      <i class="uva"><img src="img/logo-uva.svg" alt="University of Amsterdam"></i>
       <div><b>MSc Business Information Technology Management</b><span>2026–present</span></div>
       <div><b>BA Media and Information</b><span>2023–2026, GPA 7.9/10, thesis 8.5/10</span><a class="won" href="https://emerge.ifdt.bg.ac.rs/" target="_blank" rel="noopener">Accepted &amp; presented at EMERGE 2026</a><span>Quantitative + qualitative (STM + CDA)</span></div>
+      <i class="uva"><img src="img/logo-uva.svg" alt="University of Amsterdam"></i>
     </section>
     <section>
       <h2>Experience</h2>
-      <i><img src="img/logo-signify.svg" alt="Signify"></i>
-      <i class="hit"><img src="img/logo-hitachi-home.jpg" alt="Hitachi Construction Machinery"></i>
       <div><b>Employer Branding Intern</b><span>2026–2027</span></div>
       <div><b>PR and Communication Intern</b><span>2025–2026</span></div>
+      <i><img src="img/logo-signify.svg" alt="Signify"></i>
+      <i class="hit"><img src="img/logo-hitachi-home.jpg" alt="Hitachi Construction Machinery"></i>
     </section>
   </div>
   </div>
@@ -1409,9 +1414,9 @@ function thesisMatrix() {
 }
 const thSay = (tag, h, text) => `<div class="say"><h3><span class="tag">${tag}</span>${h}</h3><div>${text}</div></div>`;
 const thKey = '<div class="key"><span>2024 thread</span><span>2025 thread</span></div>';
-const thesisPage = () => `<article class="study th">${EMERGE}<h2>How people push back when an AI sounds sure but is wrong</h2>
+const thesisPage = () => `<article class="study th">${EMERGE}<h2><span class="kind">Bachelor thesis:</span> Tactics Against the Mirror: Reddit Users and the Discursive Resistance to Banal Deception in Large Language Models</h2>
+<p class="about">Graded 8.5 out of 10, supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri, accepted and presented at EMERGE 2026 in Belgrade.</p>
 <p>AI chatbots can state false things with full confidence. I analysed 1,836 Reddit comments to find out how ordinary users see through that, and what they say back.</p>
-<p class="about"><b>“Tactics Against the Mirror: Reddit Users and the Discursive Resistance to Banal Deception in Large Language Models”.</b> Bachelor's thesis, graded 8.5 out of 10, supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri and presented at EMERGE 2026 in Belgrade.</p>
 <section>${thSay('Context','A wrong answer that sounds right is hard to catch','<p>Language models predict likely words. They do not check facts, yet they answer in a calm, certain tone. Media scholar Simone Natale calls this “banal deception”: it is so built into everyday use that people stop noticing it.</p><p>Computer scientists try to fix it, and media scholars explain it in theory. Few had looked at how users themselves respond.</p>')}</section>
 <section class="rq"><span class="tag">Research question</span><p>What discursive tactics do Reddit users deploy in response to banal deception in LLMs, and how do these differ between 2024 and 2025?</p></section>
 <section>${thSay('Method','Quantitative for breadth, qualitative for depth','<p>I compared two threads on r/explainlikeimfive that ask almost the same question: why does AI not just say “I don\'t know”?</p><p>A topic model showed what people talk about. Close reading then showed how they argue.</p>')}
@@ -1432,21 +1437,21 @@ const thesisPage = () => `<article class="study th">${EMERGE}<h2>How people push
 <dl class="use"><div><dt>Product design</dt><dd>Let the product show doubt. Both threads started because people wanted AI to say when it does not know.</dd></div><div><dt>Governance</dt><dd>Users hold companies responsible, not the technology. Someone should be ready to answer them.</dd></div><div><dt>User education</dt><dd>People learn to be critical together, in communities. A one-to-one chat window does not pass that on.</dd></div></dl></section>
 <details><summary>Technical details and limits</summary><div><div><p>I compared models with 8, 10, 12, 15 and 20 topics. Twelve scores close to the best on held-out likelihood and has lower residuals than the smaller models.</p><p>The coding follows Gioia's two-order method. It links Wodak's discursive strategies to De Certeau's idea of tactics: how people without power make use of a system they do not control.</p><p>The study covers two English-language threads and a purposive sample. It does not represent all users.</p></div><img src="img/thesis-diagnostics.jpg" alt="Four model diagnostics for 8 to 20 topics" loading="lazy"></div></details></article>`;
 const STUDIES = {
-  schiphol: () => study('Warning Schiphol an hour before the plane lands',
+  schiphol: () => study('<span class="kind">Master course assignment:</span> Design a predictive analytics tool for Schiphol to optimize the current turnaround arrangement',
     'Schiphol learns that a turnaround will overrun about 15 minutes after the aircraft has parked. By then it is too late to re-plan. Our team proposed a prediction tool that speaks up earlier, and a careful way to test it.',
     '<b>My part:</b> the stakeholder analysis, the DAPS and the introduction to the executive presentation. Group project for Change Management and Consultancy, University of Amsterdam, 2026. It is a proposal built on public sources; the pilot has not been run.',
     [ part('Start with the problem, in one minute', '<p>The presentation was written for Schiphol\'s COO. I opened it with the situation, what goes wrong, and the one question the rest of the deck answers.</p>', im('img/schiphol-intro-slide.jpg','Introduction slide: situation, complication, question and a timeline of the two alerts')),
       part('The people with the most influence had the least reason to help', '<p>I mapped eight stakeholder groups. Ground handlers mattered most: the tool needs their task data, and they could be blamed for what it shows.</p><p>So the plan starts with a no-blame data charter. The data stays out of contracts, airport charges and staff reviews.</p>', im('img/schiphol-stakeholder-matrix.jpg','Stakeholder matrix with four allies and four opponents'), 'narrow', 'Dashed arrows show where each group needs to move before the tool can work.'),
       part('A prediction is only worth something if someone acts on it', '<p>The DAPS links the data to a decision, and the decision to a result the airport cares about. Handler dispatchers move staff and equipment. Airport duty managers reassign stands and gates.</p>', im('img/schiphol-daps.jpg','DAPS diagram from data-analytic problem through decisions to business value'), 'narrow', 'The €2.3–4.6M a year is our estimate: 237,000 departures × 4.5 minutes of delay × 6–12% removed × €36 a minute. The 6–12% comes from a vendor, so the pilot has to test it.'),
       part('Six months, one pier, three chances to stop', '<p>The team asked for €300,000. After months 1, 4 and 6 there is a go or no-go decision, so the pilot can stop early if it does not work.</p>', im('img/schiphol-pilot-slide.jpg','Slide with the pilot phases, governance and go or no-go points')) ]),
-  deloitte: () => study('What guardrails miss when 14,000 people get a chatbot',
+  deloitte: () => study('<span class="kind">Master course assignment:</span> Assess the risks of Deloitte Canada\'s in-house generative AI chatbot',
     'When public AI chatbots took off, Deloitte Canada built its own. Six people made Gen-D in two months, and 6,000 colleagues used it in the first two. We analysed the rollout as a business case.',
     '<b>My part:</b> the risk of unchecked AI output, the gaps in the user guidance, and later public cases of AI errors. Group project of five for Digital Transformation, University of Amsterdam, 2026. This is coursework, not work for Deloitte.',
     [ part('How the tool worked', '<p>Gen-D sent prompts to a third-party model through an API. Deloitte added the interface, the persona and the rules: consent before use, logged conversations, and a reminder to check every answer.</p>', im('img/deloitte-how-it-worked-slide.jpg','Diagram of the Gen-D system and the third-party model')),
       part('Good rules, but no shared habits', '<p>The guidance tells each person to check the output. It leaves that to individuals. Nothing in the rollout helps colleagues check each other, or keeps people asking an expert instead of the chatbot.</p><p>We recommended shared practices, such as two colleagues who verify each other\'s AI-assisted work.</p>', im('img/deloitte-guardrails-slide.jpg','Slide comparing what Deloitte does with what is missing')),
       part('What happens when nobody checks', '<p>I followed the story past the end of the case. In 2025 the press reported that Deloitte refunded part of the fee for an Australian government report with AI errors, and that a Canadian report allegedly cited AI-generated research.</p>', im('img/deloitte-ai-errors-slide.jpg','Timeline of press reports about AI errors in Deloitte reports')) ]),
   thesis: thesisPage,
-  diabetes: () => study('Finding the 20% of members a health insurer should invite',
+  diabetes: () => study('<span class="kind">Master course assignment:</span> Finding the 20% of members a health insurer should invite',
     'A hypothetical insurer can pay for a prevention programme for one in five members. We built a model on 228,890 survey records that ranks members by risk, so the places go to the people who need them most.',
     '<b>My part:</b> the business case, the multivariate analysis, the logistic regression baseline, the k-NN model and the deployment plan. Group project of three for Data Science and AI for Business, University of Amsterdam, 2026. Made in Python with pandas and scikit-learn.',
     [ part('No single answer gives it away', '<p>I looked at all 21 survey answers together. General health, high blood pressure and BMI say the most about risk, but each one on its own says little. That is why the insurer needs a model and not a rule of thumb.</p>', im('img/diabetes-information-gain.jpg','Bar chart of the information gain of each feature'), 'narrow'),
@@ -1468,7 +1473,7 @@ const STUDIES = {
 const CASES = {
   schiphol:   { sec:1, name:'Schiphol delay prediction' },
   deloitte:   { sec:1, name:'Generative AI at Deloitte Canada' },
-  thesis:     { sec:1, name:'Thesis on unreliable AI answers' },
+  thesis:     { sec:1, name:'Tactics Against the Mirror' },
   diabetes:   { sec:2, name:'Diabetes risk model' },
   brandstorm: { sec:3, name:"L'Oréal Brandstorm" }
 };
@@ -1478,11 +1483,11 @@ function row(o) {
   return `<article class="row ${o.pic?'':'text'}"><h2>${o.go?`<a ${link}>${o.title}</a>`:o.title}</h2>${pic}<div class="txt">${o.badge||''}<p>${o.text}</p><p class="part">${o.part}</p>${o.go?`<a class="go" ${link}>View case study</a>`:''}</div></article>`;
 }
 const LISTS = {
-  1: () => row({ go:'schiphol', pic:'<img src="img/schiphol-daps.jpg" alt="DAPS diagram linking the prediction to decisions and business value">', title:'Warning Schiphol an hour before the plane lands', text:'Schiphol learns that a turnaround will run late only after the aircraft has parked. Our team proposed a tool that predicts it 60 to 90 minutes before landing, and a €300,000 pilot to test it on one pier.', part:'My part: stakeholder analysis, the link from data to business value, and the introduction to the executive presentation. Master\'s group project, 2026.' })
-    + row({ go:'deloitte', pic:'<img src="img/deloitte-ai-errors-slide.jpg" alt="Slide with a timeline of public AI errors">', title:'What guardrails miss when 14,000 people get a chatbot', text:'Deloitte Canada built its own generative AI tool in two months, and 6,000 people used it in the first two. We found that rules protect data and accuracy, but not expertise or teamwork.', part:'My part: the risk of unchecked AI output, the gaps in the user guidance, and later public cases of AI errors. Master\'s group project, 2026.' })
-    + row({ go:'thesis', pic:'<img src="img/thesis-topic-shift.jpg" alt="Chart of how twelve discussion topics differ between 2024 and 2025">', title:'How people push back when an AI sounds sure but is wrong', badge:EMERGE, text:'I analysed 1,836 Reddit comments on why AI never says “I don\'t know”. A topic model (STM) showed what users discuss. Critical discourse analysis (CDA) of 82 comments showed how they question the AI, name who is responsible and take back their own judgement.', part:'Bachelor\'s thesis, graded 8.5 out of 10, supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri.' })
+  1: () => row({ go:'schiphol', pic:'<img src="img/schiphol-daps.jpg" alt="DAPS diagram linking the prediction to decisions and business value">', title:'<span class="kind">Master course assignment:</span> Design a predictive analytics tool for Schiphol to optimize the current turnaround arrangement', text:'Schiphol learns that a turnaround will run late only after the aircraft has parked. Our team proposed a tool that predicts it 60 to 90 minutes before landing, and a €300,000 pilot to test it on one pier.', part:'My part: stakeholder analysis, the link from data to business value, and the introduction to the executive presentation. Master\'s group project, 2026.' })
+    + row({ go:'deloitte', pic:'<img src="img/deloitte-ai-errors-slide.jpg" alt="Slide with a timeline of public AI errors">', title:'<span class="kind">Master course assignment:</span> Assess the risks of Deloitte Canada\'s in-house generative AI chatbot', text:'Deloitte Canada built its own generative AI tool in two months, and 6,000 people used it in the first two. We found that rules protect data and accuracy, but not expertise or teamwork.', part:'My part: the risk of unchecked AI output, the gaps in the user guidance, and later public cases of AI errors. Master\'s group project, 2026.' })
+    + row({ go:'thesis', pic:'<img src="img/thesis-topic-shift.jpg" alt="Chart of how twelve discussion topics differ between 2024 and 2025">', title:'<span class="kind">Bachelor thesis:</span> Tactics Against the Mirror: Reddit Users and the Discursive Resistance to Banal Deception in Large Language Models', badge:EMERGE, text:'I analysed 1,836 Reddit comments on why AI never says “I don\'t know”. A topic model (STM) showed what users discuss. Critical discourse analysis (CDA) of 82 comments showed how they question the AI, name who is responsible and take back their own judgement.', part:'Graded 8.5 out of 10, supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri.' })
     + row({ pic:'<img src="img/site-home.jpg" alt="Home page of this site">', title:'Building this site by directing Claude and Codex', text:'I wanted a portfolio people would remember, so I designed a cube where each side holds a body of work. I built it by prompting two AI coding assistants, step by step.', part:'Personal project, March 2026 to present.' }),
-  2: () => row({ go:'diabetes', pic:'<img src="img/diabetes-results-slide.jpg" alt="Slide with test results and the cumulative gains chart">', title:'Finding the 20% of members a health insurer should invite', text:'An insurer can invite only one in five members to a prevention programme. We compared five models, and the one we chose reaches 53% of all diabetes and prediabetes cases with those invitations. Inviting at random would reach 20%.', part:'My part: the business case, multivariate analysis, the logistic regression baseline, the k-NN model and the deployment plan. Master\'s group project, 2026.' })
+  2: () => row({ go:'diabetes', pic:'<img src="img/diabetes-results-slide.jpg" alt="Slide with test results and the cumulative gains chart">', title:'<span class="kind">Master course assignment:</span> Finding the 20% of members a health insurer should invite', text:'An insurer can invite only one in five members to a prevention programme. We compared five models, and the one we chose reaches 53% of all diabetes and prediabetes cases with those invitations. Inviting at random would reach 20%.', part:'My part: the business case, multivariate analysis, the logistic regression baseline, the k-NN model and the deployment plan. Master\'s group project, 2026.' })
     + row({ cls:'quad', pic:['ds_npm','ds_province','ds_homeoffice','ds_returnrate'].map((f,i)=>`<a href="img/${f}.jpg" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${['Net profit margin by sub-category','Profit by province','Home office sales trend','Return rate by category and region'][i]}"></a>`).join(''), title:'Why a retailer sells a lot and keeps so little', text:'A Balanced Scorecard for a fictional retailer. We built Tableau dashboards on a MySQL data warehouse and tracked eight KPIs to find the causes of low margins and high returns.', part:'I co-built the dashboards. Bachelor\'s group project, 2025.' }),
   3: () => row({ go:'brandstorm', cls:'duo', pic:'<img src="img/brandstorm-maternal-line.jpg" alt=""><img src="img/brandstorm-prostyle.jpg" alt="">', title:'Two campaigns for L\'Oréal Brandstorm', text:'In 2023, an Urban Decay palette for mothers, with patterns that AI makes from a photo the customer uploads. In 2024, ProStyle, a platform where people try on hairstyles in 3D and book a stylist.', part:'My part: developing the ideas, the market research and making the ad videos. Team competition entries, 2023 and 2024.' })
     + row({ title:'Tracking a brand change across EMEA at Hitachi Construction Machinery', text:'During the move to the LANDCROS brand, I built Meltwater dashboards for sentiment, share of voice and reach, and turned them into monthly reports. I also made training videos with AI avatars, landing pages and newsletters.', part:'PR and Communication Intern, Amsterdam, September 2025 to February 2026.' })

@@ -560,7 +560,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 #path img { display:block; max-width:100%; max-height:100%; width:auto; height:auto; }
 #path .uva { grid-column:1/-1; }
 #path .hit img { height:42px; max-height:none; }
-#path:hover b, #path:focus-visible b { color:var(--red); }
+#path:has(.all:hover) b, #path:has(.all:focus-visible) b { color:var(--red); }
 @media (max-height:780px) { #face-info { display:none; } }
 @media (min-width:901px) and (max-height:620px) { #path { padding:14px 36px 16px; } #path h2 { display:none; } #path section { row-gap:8px; } }
 
@@ -597,6 +597,66 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
 .study figure.narrow { max-width:820px; margin-left:auto; margin-right:auto; }
 .study figcaption { font-size:14px; line-height:1.5; color:rgba(14,14,14,.7); max-width:52em; grid-column:1/-1; }
 .study .film { background:#0e0e0e; }
+/* ── EMERGE LABEL ── */
+.won { display:inline-block; background:var(--red); color:#fff; text-decoration:none; font-size:14px; font-weight:600; line-height:1.3; letter-spacing:-.01em; padding:5px 9px 6px; }
+.won:hover, .won:focus-visible { background:var(--fg); color:#fff; }
+.study > .won { margin-bottom:18px; } .row .won { margin-bottom:16px; } .row .won + p { margin-top:0; }
+#path .won { position:relative; z-index:1; font-size:12px; padding:3px 7px 4px; margin:6px 0 5px; }
+@media (min-width:1100px) { #path .won { white-space:nowrap; } }
+@media (min-width:901px) and (max-height:760px) { #path { padding:12px 36px 14px; } #path h2 { display:none; } #path section { row-gap:8px; } #statement { margin-top:16px; font-size:27px; } }
+@media (min-width:901px) and (max-height:620px) { #statement { margin-top:10px; font-size:22px; } }
+#path { position:relative; } #path .all { position:absolute; inset:0; }
+
+/* ── THESIS PAGE ── */
+.th { --y24:#d6602b; --y25:#1f3864; }
+.th .tag { display:block; font-size:15px; font-weight:600; color:var(--red); margin-bottom:8px; letter-spacing:-.01em; }
+.th .rq { border-top:10px solid var(--fg); padding-top:22px; }
+.th .rq p { font-size:clamp(25px,3.5vw,46px); line-height:1.1; letter-spacing:-.035em; max-width:23em; text-wrap:balance; }
+.th .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 28px; list-style:none; margin:0; padding:0; }
+.th .flow li { border-top:10px solid var(--fg); padding-top:14px; }
+.th .flow li.ql { border-color:var(--red); }
+.th .flow b { display:block; font-size:clamp(34px,4.4vw,58px); line-height:1; letter-spacing:-.05em; }
+.th .flow em { display:block; font-style:normal; font-weight:600; font-size:16px; margin:6px 0 8px; }
+.th .flow span { display:block; font-size:15px; line-height:1.5; color:rgba(14,14,14,.72); }
+.th .flow small { display:block; font-size:14px; font-weight:600; margin-bottom:14px; min-height:1.4em; }
+.th .flow .ql small { color:var(--red); }
+.th .pan { overflow-x:auto; } .th .pan img { display:block; width:100%; min-width:680px; height:auto; }
+.th h4 { font-size:20px; line-height:1.2; letter-spacing:-.025em; text-wrap:balance; }
+.th .sub { margin-top:44px; }
+.th .sub > p { margin:8px 0 20px; }
+.th .kw { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:16px 22px; align-items:center; max-width:820px; }
+.th .kw dt { font-size:16px; } .th .kw dd { margin:0; display:grid; gap:2px; }
+.th .kw i { display:flex; align-items:center; gap:8px; font-style:normal; font-size:14px; line-height:18px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.th .kw i::before { content:''; height:14px; width:calc(var(--v) * 2.9%); background:var(--y24); border-radius:0 4px 4px 0; }
+.th .kw i + i::before { background:var(--y25); }
+.th .key { display:flex; gap:20px; font-size:14px; margin-bottom:16px; } .th .key span { display:flex; align-items:center; gap:7px; }
+.th .key span::before { content:''; width:11px; height:11px; border-radius:50%; background:var(--y24); } .th .key span + span::before { background:var(--y25); }
+.th .moves { display:grid; }
+.th .move { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:12px 44px; border-top:1px solid var(--fg); padding:22px 0 30px; }
+.th .move p { font-size:16px; margin-top:8px; }
+.th blockquote { margin:0; font-size:19px; line-height:1.4; letter-spacing:-.015em; max-width:32em; text-wrap:pretty; }
+.th blockquote + blockquote { margin-top:16px; }
+.th blockquote cite { display:block; font-style:normal; font-size:14px; letter-spacing:0; color:rgba(14,14,14,.68); margin-top:3px; }
+.th .code { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); list-style:none; margin:0; padding:0; border:1px solid var(--fg); }
+.th .code li { padding:16px 18px 20px; font-size:16px; line-height:1.42; } .th .code li + li { border-left:1px solid var(--fg); }
+.th .code b { display:block; font-size:14px; margin-bottom:8px; } .th .code li:last-child { background:var(--fg); color:#fff; }
+.th table { border-collapse:collapse; width:100%; min-width:960px; table-layout:fixed; font-size:13px; line-height:1.25; }
+.th th { text-align:left; font-weight:400; vertical-align:bottom; padding:6px 5px; }
+.th thead tr:first-child th { font-weight:600; font-size:14px; border-bottom:3px solid var(--fg); } .th thead tr:first-child th:first-child { border-color:transparent; } .th thead tr:first-child .t25 { border-color:var(--y25); } .th thead tr:first-child .t24 { border-color:var(--y24); } .th thead tr:first-child .t0 { border-color:#aaa; }
+.th tbody th { vertical-align:middle; font-size:14px; padding:7px 10px 7px 0; } .th tbody .grp th { font-weight:600; font-size:15px; padding-top:20px; }
+.th tbody tr:not(.grp) { border-top:1px solid rgba(14,14,14,.16); }
+.th td { padding:7px 5px; vertical-align:middle; } .th td.g, .th th.g { border-left:1px solid rgba(14,14,14,.4); }
+.th td span { display:flex; gap:3px; } .th td span + span { margin-top:3px; }
+.th td u { width:10px; height:10px; border-radius:50%; background:var(--y24); } .th td .b u { background:var(--y25); }
+.th .then { display:grid; grid-template-columns:1fr 1fr; gap:22px 44px; } .th .then > div { border-top:10px solid var(--y24); padding-top:14px; } .th .then > div + div { border-color:var(--y25); } .th .then h4 { margin-bottom:12px; }
+.th .use { margin:0; display:grid; gap:0; } .th .use div { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:6px 44px; border-top:1px solid rgba(14,14,14,.3); padding:16px 0 18px; } .th .use dt { font-size:20px; font-weight:600; letter-spacing:-.025em; } .th .use dd { margin:0; font-size:17px; line-height:1.55; max-width:36em; }
+.th details { margin-top:68px; border-top:1px solid var(--fg); border-bottom:1px solid var(--fg); } .th summary { cursor:pointer; font-size:18px; font-weight:600; padding:16px 0; } .th details > div { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:20px 44px; padding:6px 0 28px; } .th details p { font-size:16px; } .th details p + p { margin-top:12px; } .th details img { width:100%; height:auto; }
+@media (max-width:768px) {
+  .th .flow, .th .code { grid-template-columns:minmax(0,1fr); } .th .flow { gap:24px; } .th .flow small { margin-bottom:8px; }
+  .th .code li + li { border-left:0; border-top:1px solid var(--fg); }
+  .th .move, .th .then, .th .use div, .th details > div { grid-template-columns:minmax(0,1fr); }
+  .th .kw { grid-template-columns:minmax(0,1fr); gap:6px; } .th .kw dd { margin-bottom:10px; } .th .kw i::before { width:calc(var(--v) * 2.5%); }
+}
 .study + .case-end { margin-top:72px; }
 @media (max-width:768px) { .study .say, .study figure.half { grid-template-columns:minmax(0,1fr); } .study section { margin-top:52px; } }
 
@@ -689,12 +749,12 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
     </div>
   </div>
 
-  <a id="path" href="#about">
+  <div id="path"><a class="all" href="#about" aria-label="About me: education and experience"></a>
     <section>
       <h2>Education</h2>
       <i class="uva"><img src="img/logo-uva.svg" alt="University of Amsterdam"></i>
       <div><b>MSc Business Information Technology Management</b><span>2026–present</span></div>
-      <div><b>BA Media and Information</b><span>2023–2026, GPA 7.9/10</span><span>Thesis 8.5/10, presented at EMERGE 2026</span></div>
+      <div><b>BA Media and Information</b><span>2023–2026, GPA 7.9/10, thesis 8.5/10</span><a class="won" href="https://emerge.ifdt.bg.ac.rs/" target="_blank" rel="noopener">Accepted &amp; presented at EMERGE 2026</a><span>Quantitative + qualitative (STM + CDA)</span></div>
     </section>
     <section>
       <h2>Experience</h2>
@@ -703,7 +763,7 @@ html, body { width:100%; height:100%; overflow:hidden; background:var(--bg); col
       <div><b>Employer Branding Intern</b><span>2026–2027</span></div>
       <div><b>PR and Communication Intern</b><span>2025–2026</span></div>
     </section>
-  </a>
+  </div>
   </div>
 
   <!-- RIGHT -->
@@ -1223,7 +1283,7 @@ function aboutInto(cont) {
       amHtml += '<div style="font-size:12px;letter-spacing:.1em;color:rgba(14,14,14,.68);margin-bottom:4px;">2023 – 2026 · Amsterdam</div>';
       amHtml += '<div style="font-size:15px;font-weight:500;color:var(--fg);margin-bottom:6px;">BA Media & Information</div>';
       amHtml += '<div style="font-size:14px;color:rgba(14,14,14,.68);margin-bottom:12px;">GPA 7.9 / 10</div>';
-      amHtml += '<div style="font-size:14px;line-height:1.7;color:rgba(14,14,14,.68);margin-bottom:12px;">Thesis (8.5 / 10): <em>Tactics Against the Mirror: How Reddit Users Resist “Banal Deception” in LLMs</em>. Accepted and presented at EMERGE 2026, Belgrade.</div>';
+      amHtml += '<div style="font-size:14px;line-height:1.7;color:rgba(14,14,14,.68);margin-bottom:12px;">Thesis (8.5 / 10): <em>Tactics Against the Mirror: Reddit Users and the Discursive Resistance to Banal Deception in Large Language Models</em>. Supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri, accepted and presented at EMERGE 2026, Belgrade.</div>';
       amHtml += '<div style="font-size:14px;line-height:1.8;color:rgba(14,14,14,.68);">Studying the intersections of media, technology, and society. Coursework spans communication theory, digital media systems, data analysis, and research methodology. Complemented by a Minor in Data Science with hands-on experience in predictive modelling, NLP, and data visualisation.</div>';
       amHtml += '</div>';
       amHtml += '<div style="flex:1;min-width:200px;">';
@@ -1321,6 +1381,56 @@ function aboutInto(cont) {
 const im = (f, alt) => `<img src="${f}" alt="${alt}" loading="lazy">`;
 const part = (h, text, pics, cls = '', cap = '') => `<section><div class="say"><h3>${h}</h3><div>${text}</div></div><figure class="${cls}">${pics}${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure></section>`;
 const study = (title, lead, about, parts) => `<article class="study"><h2>${title}</h2><p>${lead}</p><p class="about">${about}</p>${parts.join('')}</article>`;
+const EMERGE = '<a class="won" href="https://emerge.ifdt.bg.ac.rs/" target="_blank" rel="noopener">Accepted &amp; presented at EMERGE 2026</a>';
+// Coded comments per topic, [2024, 2025]. Source: thesis Table 5.0 and Appendix 1.
+const TH_TOPICS = [[3,'Why it can\'t say “I don\'t know”'],[7,'Confidence, account­ability'],[4,'AI as a business'],[1,'Failures and loops'],[5,'AI or search engine'],[6,'Next-word prediction'],[10,'Treating AI as human'],[8,'Statistics or under­standing'],[11,'Memorising or general­ising'],[2,'Truth and alignment'],[12,'Limits of under­standing'],[9,'Intelligence and con­sciousness']];
+const TH_CODES = [
+  ['Argumentation: giving reasons'],
+  ['It only predicts words', {1:[0,2],2:[1,0],6:[3,3],8:[3,1],11:[2,2]}],
+  ['It was trained this way', {1:[2,0],3:[4,2],7:[1,0],8:[1,0]}],
+  ['It is a commercial choice', {1:[1,0],3:[1,1],4:[2,1],7:[2,1]}],
+  ['Here is how to work around it', {1:[3,0],5:[3,3],7:[3,1],9:[1,1]}],
+  ['We have seen this before', {1:[0,1],4:[2,0],9:[1,0],10:[2,0],11:[1,0],12:[1,0]}],
+  ['Predication: saying what AI is not'],
+  ['It cannot know or understand', {2:[3,1],3:[2,1],6:[1,0],8:[0,1],9:[1,0],12:[2,3]}],
+  ['It is not a person', {9:[1,1],10:[1,2]}],
+  ['Perspectivation: taking a position'],
+  ['The system makes it behave so', {1:[1,0],3:[4,2],7:[1,0],8:[1,0]}],
+  ['Users are being misled', {1:[1,0],3:[1,1],4:[2,1],7:[2,1]}],
+  ['I see through it', {4:[1,0],9:[1,1],10:[1,2]}],
+  ['This very thread proves it', {3:[0,2]}]
+];
+function thesisMatrix() {
+  const g = i => i === 4 || i === 8 ? ' class="g"' : '';
+  const dots = (n, c) => n ? `<span class="${c}">${'<u></u>'.repeat(n)}</span>` : '';
+  return `<table><colgroup><col style="width:200px"></colgroup><thead><tr><th></th><th class="t25" colspan="4">More in the 2025 thread</th><th class="t0" colspan="4">No clear difference</th><th class="t24" colspan="4">More in the 2024 thread</th></tr><tr><th></th>${TH_TOPICS.map((t,i)=>`<th scope="col"${g(i)}>${t[1]}</th>`).join('')}</tr></thead><tbody>${TH_CODES.map(r => r[1]
+    ? `<tr><th scope="row">${r[0]}</th>${TH_TOPICS.map((t,i)=>{ const v = r[1][t[0]]; return `<td${g(i)}${v?` title="${r[0]}: ${v[0]} in 2024, ${v[1]} in 2025" aria-label="${v[0]} in 2024, ${v[1]} in 2025"`:''}>${v?dots(v[0],'a')+dots(v[1],'b'):''}</td>`; }).join('')}</tr>`
+    : `<tr class="grp"><th colspan="13">${r[0]}</th></tr>`).join('')}</tbody></table>`;
+}
+const thSay = (tag, h, text) => `<div class="say"><h3><span class="tag">${tag}</span>${h}</h3><div>${text}</div></div>`;
+const thKey = '<div class="key"><span>2024 thread</span><span>2025 thread</span></div>';
+const thesisPage = () => `<article class="study th">${EMERGE}<h2>How people push back when an AI sounds sure but is wrong</h2>
+<p>AI chatbots can state false things with full confidence. I analysed 1,836 Reddit comments to find out how ordinary users see through that, and what they say back.</p>
+<p class="about"><b>“Tactics Against the Mirror: Reddit Users and the Discursive Resistance to Banal Deception in Large Language Models”.</b> Bachelor's thesis, graded 8.5 out of 10, supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri and presented at EMERGE 2026 in Belgrade.</p>
+<section>${thSay('Context','A wrong answer that sounds right is hard to catch','<p>Language models predict likely words. They do not check facts, yet they answer in a calm, certain tone. Media scholar Simone Natale calls this “banal deception”: it is so built into everyday use that people stop noticing it.</p><p>Computer scientists try to fix it, and media scholars explain it in theory. Few had looked at how users themselves respond.</p>')}</section>
+<section class="rq"><span class="tag">Research question</span><p>What discursive tactics do Reddit users deploy in response to banal deception in LLMs, and how do these differ between 2024 and 2025?</p></section>
+<section>${thSay('Method','Quantitative for breadth, qualitative for depth','<p>I compared two threads on r/explainlikeimfive that ask almost the same question: why does AI not just say “I don\'t know”?</p><p>A topic model showed what people talk about. Close reading then showed how they argue.</p>')}
+<ol class="flow"><li><small>Data</small><b>1,836</b><em>comments</em><span>815 from a 2024 thread and 1,021 from a 2025 thread, collected with Python.</span></li><li><small>Quantitative: STM</small><b>12</b><em>topics</em><span>Structural Topic Modelling groups the comments and measures how each topic differs between the two years.</span></li><li><small>From one to the other</small><b>480</b><em>candidates</em><span>The 20 comments that best represent each topic, taken from each thread.</span></li><li class="ql"><small>Qualitative: CDA</small><b>82</b><em>comments coded by hand</em><span>Critical discourse analysis in two rounds: first what the comment says, then which strategy it uses.</span></li></ol></section>
+<section>${thSay('Quantitative results','From “can it think?” to “who is responsible?”','<p>The 2024 thread leans towards philosophy: consciousness, intelligence and what understanding means.</p><p>The 2025 thread leans towards accountability. The topic “Why LLMs can\'t say I don\'t know” is about 10 percentage points larger there.</p>')}
+<figure><div class="pan" tabindex="0" role="group" aria-label="Chart, scrolls sideways on small screens"><img src="img/thesis-topic-shift.jpg" alt="Estimated difference in topic share between the 2024 and 2025 threads for twelve topics, with 95% confidence intervals" loading="lazy"></div><figcaption>Difference in topic share between the two threads, as a proportion of all comments (0.10 is 10 percentage points). Lines show 95% confidence intervals. These are two snapshots, not a long-term trend.</figcaption></figure>
+<div class="sub"><h4>The words people use point the same way</h4><p>Share of comments in each thread that mention these words.</p>${thKey}<dl class="kw">${[['“don\'t know”',9.8,25.5],['understand',24.1,10.9],['confidence, score',14.6,7.5],['company, money, business',2.6,4.7]].map(k=>`<dt>${k[0]}</dt><dd><i style="--v:${k[1]}">${k[1]}%</i><i style="--v:${k[2]}">${k[2]}%</i></dd>`).join('')}</dl></div></section>
+<section>${thSay('Qualitative results','Users push back in three moves','<p>They strip the AI of its authority, name who is responsible, and take back their own judgement. All of this happens without leaving the platform.</p>')}
+<div class="moves">
+<div class="move"><div><h4>1. Question what the AI knows</h4><p>Users point out that the model only sounds as if it understands, and that people project knowing onto it.</p></div><div><blockquote>“It doesn't know that it ‘doesn't know’. It doesn't understand anything, including the fact that it is answering a question.”<cite>2025 thread</cite></blockquote></div></div>
+<div class="move"><div><h4>2. Name who is responsible</h4><p>They trace the false confidence to how models are trained, and to companies that gain from it.</p></div><div><blockquote>“The model makers don't want a model that says ‘I don't know’ because that's bad for business.”<cite>2025 thread</cite></blockquote></div></div>
+<div class="move"><div><h4>3. Take back their own judgement</h4><p>They decide when to use the tool, compare it with older technology, and speak as someone who sees through it.</p></div><div><blockquote>“It is called the ELIZA effect and known since the 60s, so not exactly new.”<cite>2024 thread</cite></blockquote></div></div>
+</div>
+<div class="sub"><h4>How I coded one comment</h4><p>Each of the 82 comments went through the same steps.</p><ol class="code"><li><b>Comment</b>“It was never rewarded for saying ‘I don't know’ instead of a bad response.”</li><li><b>What it says</b>The training rewards an answer, so the model does not show doubt.</li><li><b>Strategy</b>Argumentation: blames the training design. Perspectivation: presents the behaviour as built in.</li><li><b>Tactic</b>Appropriation: the user turns the industry's own technical language into evidence against it.</li></ol></div>
+<div class="sub"><h4>Where each strategy appears</h4><p>This is where the two methods meet. The columns are the twelve topics from the model, and the rows are the strategies I found by reading. Blame for training and business choices gathers in the topics that are larger in 2025.</p>${thKey}<figure><div class="pan" tabindex="0" role="group" aria-label="Table, scrolls sideways on small screens">${thesisMatrix()}</div><figcaption>Each dot is one coded comment. A comment can use more than one strategy. The sample has 52 comments from 2024 and 30 from 2025, so compare where the dots are, not how many there are per year.</figcaption></figure></div>
+<div class="sub"><h4>In 2025, some users point at themselves</h4><p>Both threads say that AI learned its confidence from people online. What changes is where the speaker stands.</p><div class="then"><div><h4>2024: “people on the internet”</h4><blockquote>“… it won't say I don't know because people on the internet rarely say they don't know something.”</blockquote></div><div><h4>2025: “this thread”</h4><blockquote>“Look at this thread. Plenty of answers. But nobody says ‘I don't know’.”</blockquote></div></div></div></section>
+<section>${thSay('Why it matters','What this means for people who build and roll out AI','<p>Users already explain, in public, what goes wrong and who they hold responsible. That is useful input for anyone who puts AI in front of people.</p>')}
+<dl class="use"><div><dt>Product design</dt><dd>Let the product show doubt. Both threads started because people wanted AI to say when it does not know.</dd></div><div><dt>Governance</dt><dd>Users hold companies responsible, not the technology. Someone should be ready to answer them.</dd></div><div><dt>User education</dt><dd>People learn to be critical together, in communities. A one-to-one chat window does not pass that on.</dd></div></dl></section>
+<details><summary>Technical details and limits</summary><div><div><p>I compared models with 8, 10, 12, 15 and 20 topics. Twelve scores close to the best on held-out likelihood and has lower residuals than the smaller models.</p><p>The coding follows Gioia's two-order method. It links Wodak's discursive strategies to De Certeau's idea of tactics: how people without power make use of a system they do not control.</p><p>The study covers two English-language threads and a purposive sample. It does not represent all users.</p></div><img src="img/thesis-diagnostics.jpg" alt="Four model diagnostics for 8 to 20 topics" loading="lazy"></div></details></article>`;
 const STUDIES = {
   schiphol: () => study('Warning Schiphol an hour before the plane lands',
     'Schiphol learns that a turnaround will overrun about 15 minutes after the aircraft has parked. By then it is too late to re-plan. Our team proposed a prediction tool that speaks up earlier, and a careful way to test it.',
@@ -1335,13 +1445,7 @@ const STUDIES = {
     [ part('How the tool worked', '<p>Gen-D sent prompts to a third-party model through an API. Deloitte added the interface, the persona and the rules: consent before use, logged conversations, and a reminder to check every answer.</p>', im('img/deloitte-how-it-worked-slide.jpg','Diagram of the Gen-D system and the third-party model')),
       part('Good rules, but no shared habits', '<p>The guidance tells each person to check the output. It leaves that to individuals. Nothing in the rollout helps colleagues check each other, or keeps people asking an expert instead of the chatbot.</p><p>We recommended shared practices, such as two colleagues who verify each other\'s AI-assisted work.</p>', im('img/deloitte-guardrails-slide.jpg','Slide comparing what Deloitte does with what is missing')),
       part('What happens when nobody checks', '<p>I followed the story past the end of the case. In 2025 the press reported that Deloitte refunded part of the fee for an Australian government report with AI errors, and that a Canadian report allegedly cited AI-generated research.</p>', im('img/deloitte-ai-errors-slide.jpg','Timeline of press reports about AI errors in Deloitte reports')) ]),
-  thesis: () => study('How people push back when an AI sounds sure but is wrong',
-    'I studied 1,836 Reddit comments to see how users notice, name and challenge confident but unreliable answers from large language models. For AI product teams, it shows which failures users notice and how they respond.',
-    '<b>Bachelor\'s thesis,</b> graded 8.5 out of 10: “Tactics Against the Mirror: How Reddit Users Resist ‘Banal Deception’ in LLMs”. Presented at <a href="https://emerge.ifdt.bg.ac.rs/" target="_blank" rel="noopener">EMERGE 2026</a> in Belgrade. Made in R with Structural Topic Modelling, cluster analysis and qualitative coding.',
-    [ part('Twelve topics in three groups', '<p>Users first question what the model really knows. They then trace its failures to commercial design choices, and end up as more critical readers.</p>', im('img/thesis-network.jpg','Network of twelve discussion topics in three clusters'), 'narrow'),
-      part('The debate changed within a year', '<p>In 2024 people mostly criticised how the models fail. In 2025 they moved to a deeper question: whether a language model can know anything at all.</p>', im('img/ds_network.jpg','Expected topic proportions') + im('img/ds_temporal.jpg','Change in topic prevalence from 2024 to 2025'), 'half', 'Left: the share of each topic in all comments. Right: how that share shifted between two threads posted a year apart.'),
-      part('Checking that the groups hold', '<p>The heatmap shows which topics appear together. It supports three groups: criticism of commercial AI, explanations of how the models work, and the question of who is accountable.</p>', im('img/ds_heatmap.jpg','Correlation heatmap of the twelve topics'), 'narrow'),
-      part('Choosing the number of topics', '<p>I compared models of 8 to 20 topics on fit and coherence, and chose 12 because it gave the best balance for interpretation.</p>', im('img/thesis-diagnostics.jpg','Model diagnostics for 8 to 20 topics'), 'narrow') ]),
+  thesis: thesisPage,
   diabetes: () => study('Finding the 20% of members a health insurer should invite',
     'A hypothetical insurer can pay for a prevention programme for one in five members. We built a model on 228,890 survey records that ranks members by risk, so the places go to the people who need them most.',
     '<b>My part:</b> the business case, the multivariate analysis, the logistic regression baseline, the k-NN model and the deployment plan. Group project of three for Data Science and AI for Business, University of Amsterdam, 2026. Made in Python with pandas and scikit-learn.',
@@ -1371,12 +1475,12 @@ const CASES = {
 function row(o) {
   const link = o.go ? `href="#${o.go}" data-go="${o.go}"` : '';
   const pic = o.pic ? (o.go ? `<a class="pic ${o.cls||''}" ${link} tabindex="-1" aria-hidden="true">${o.pic}</a>` : `<div class="pic ${o.cls||''}">${o.pic}</div>`) : '';
-  return `<article class="row ${o.pic?'':'text'}"><h2>${o.go?`<a ${link}>${o.title}</a>`:o.title}</h2>${pic}<div class="txt"><p>${o.text}</p><p class="part">${o.part}</p>${o.go?`<a class="go" ${link}>View case study</a>`:''}</div></article>`;
+  return `<article class="row ${o.pic?'':'text'}"><h2>${o.go?`<a ${link}>${o.title}</a>`:o.title}</h2>${pic}<div class="txt">${o.badge||''}<p>${o.text}</p><p class="part">${o.part}</p>${o.go?`<a class="go" ${link}>View case study</a>`:''}</div></article>`;
 }
 const LISTS = {
   1: () => row({ go:'schiphol', pic:'<img src="img/schiphol-daps.jpg" alt="DAPS diagram linking the prediction to decisions and business value">', title:'Warning Schiphol an hour before the plane lands', text:'Schiphol learns that a turnaround will run late only after the aircraft has parked. Our team proposed a tool that predicts it 60 to 90 minutes before landing, and a €300,000 pilot to test it on one pier.', part:'My part: stakeholder analysis, the link from data to business value, and the introduction to the executive presentation. Master\'s group project, 2026.' })
     + row({ go:'deloitte', pic:'<img src="img/deloitte-ai-errors-slide.jpg" alt="Slide with a timeline of public AI errors">', title:'What guardrails miss when 14,000 people get a chatbot', text:'Deloitte Canada built its own generative AI tool in two months, and 6,000 people used it in the first two. We found that rules protect data and accuracy, but not expertise or teamwork.', part:'My part: the risk of unchecked AI output, the gaps in the user guidance, and later public cases of AI errors. Master\'s group project, 2026.' })
-    + row({ go:'thesis', pic:'<img src="img/thesis-network.jpg" alt="">', title:'How people push back when an AI sounds sure but is wrong', text:'I analysed 1,836 Reddit comments with topic modelling and close reading. Users first question what the model knows, then trace its failures to commercial design choices, and then become more critical readers.', part:'Bachelor\'s thesis, graded 8.5 out of 10. Presented at EMERGE 2026 in Belgrade.' })
+    + row({ go:'thesis', pic:'<img src="img/thesis-topic-shift.jpg" alt="Chart of how twelve discussion topics differ between 2024 and 2025">', title:'How people push back when an AI sounds sure but is wrong', badge:EMERGE, text:'I analysed 1,836 Reddit comments on why AI never says “I don\'t know”. A topic model (STM) showed what users discuss. Critical discourse analysis (CDA) of 82 comments showed how they question the AI, name who is responsible and take back their own judgement.', part:'Bachelor\'s thesis, graded 8.5 out of 10, supervised by Dr. Lydia Kollyri. Conference paper co-authored with Dr. Kollyri.' })
     + row({ pic:'<img src="img/site-home.jpg" alt="Home page of this site">', title:'Building this site by directing Claude and Codex', text:'I wanted a portfolio people would remember, so I designed a cube where each side holds a body of work. I built it by prompting two AI coding assistants, step by step.', part:'Personal project, March 2026 to present.' }),
   2: () => row({ go:'diabetes', pic:'<img src="img/diabetes-results-slide.jpg" alt="Slide with test results and the cumulative gains chart">', title:'Finding the 20% of members a health insurer should invite', text:'An insurer can invite only one in five members to a prevention programme. We compared five models, and the one we chose reaches 53% of all diabetes and prediabetes cases with those invitations. Inviting at random would reach 20%.', part:'My part: the business case, multivariate analysis, the logistic regression baseline, the k-NN model and the deployment plan. Master\'s group project, 2026.' })
     + row({ cls:'quad', pic:['ds_npm','ds_province','ds_homeoffice','ds_returnrate'].map((f,i)=>`<a href="img/${f}.jpg" target="_blank" rel="noopener"><img src="img/${f}.jpg" alt="${['Net profit margin by sub-category','Profit by province','Home office sales trend','Return rate by category and region'][i]}"></a>`).join(''), title:'Why a retailer sells a lot and keeps so little', text:'A Balanced Scorecard for a fictional retailer. We built Tableau dashboards on a MySQL data warehouse and tracked eight KPIs to find the causes of low margins and high returns.', part:'I co-built the dashboards. Bachelor\'s group project, 2025.' }),
@@ -1443,7 +1547,7 @@ document.querySelectorAll('#nav .nav-links a[href^="#"]:not(.cv)').forEach(a => 
   e.preventDefault();
   go(a.getAttribute('href').slice(1), true);
 }));
-document.getElementById('path').addEventListener('click', e => { e.preventDefault(); go('about', true); });
+document.querySelector('#path .all').addEventListener('click', e => { e.preventDefault(); go('about', true); });
 /* set updateHash=false when opening in response to a URL/hash change (avoid re-pushing same state) */
 function openSubpage(s, updateHash, caseSlug){
   if (updateHash === undefined) updateHash = true;
